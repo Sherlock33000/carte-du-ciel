@@ -223,7 +223,7 @@ function boutons() {
   $("pdf").hidden = $("png").hidden = !pret;
   $("acheter").hidden = $("accord-ligne").hidden = paye || !ACHAT;
   if (paye) $("etat").textContent = "Thank you! The watermark is gone. Check the date and the city, then download.";
-  else if (ACHAT) $("etat").textContent = "Card, PayPal or wallet, through Gumroad. After paying, press “Download my star map” on the Gumroad page: you come back here, in the same browser, with your map ready.";
+  else if (ACHAT) $("etat").textContent = "€9 plus VAT or sales tax where it applies, paid through Gumroad. After paying, press “Download my star map” on the Gumroad page: you come back here, in the same browser, with your map ready.";
 }
 const CHAMPS = ["date", "heure", "lieu", "titre", "noms", "style"];
 const garder = () => { try { localStorage.setItem("carte_en", JSON.stringify(Object.fromEntries(CHAMPS.map(i => [i, $(i).value])))); } catch {} };
