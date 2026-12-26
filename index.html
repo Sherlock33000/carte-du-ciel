@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La carte du ciel de votre soir | Lève Les Yeux</title>
+<link rel="canonical" href="https://sherlock33000.github.io/carte-du-ciel/"><meta property="og:title" content="Le ciel de votre soir, en affiche"><meta property="og:description" content="Naissance, rencontre, mariage : le ciel de ce soir-là, en affiche à imprimer. Aperçu gratuit."><meta property="og:image" content="https://sherlock33000.github.io/carte-du-ciel/og.jpg"><meta property="og:url" content="https://sherlock33000.github.io/carte-du-ciel/">
 <meta name="description" content="Le ciel tel qu'il était le soir d'une naissance ou d'une rencontre, en affiche à imprimer. Aperçu gratuit.">
 <style>
 body{margin:0;font:16px/1.5 system-ui,"Segoe UI",sans-serif;background:#0b122a;color:#eef1ff}
@@ -40,7 +41,7 @@ a{color:#f2c14e}.bouton{display:block;text-align:center;background:#f2c14e;color
     <p class="note">Si vous venez d'Instagram, TikTok ou Facebook, ouvrez la page dans Safari ou Chrome pour payer et télécharger.</p>
   </div>
 </div>
-<p class="note" style="width:100%">Positions calculées (précision d'affiche, environ un demi-degré). Étoiles et tracés des constellations : d3-celestial, © Olaf Frohn, licence BSD. Communes : geo.api.gouv.fr. Votre date et votre ville restent dans votre navigateur ; seul le nom de la commune est envoyé à geo.api.gouv.fr pour la trouver. Paiement sécurisé par Stripe. <a href="conditions.html">Conditions de vente et mentions légales</a>.</p>
+<p class="note" style="width:100%">Positions calculées (précision d'affiche, environ un demi-degré). Étoiles et tracés des constellations : d3-celestial, © Olaf Frohn, licence BSD. Communes : geo.api.gouv.fr. Votre date et votre ville restent dans votre navigateur ; seul le nom de la commune est envoyé à geo.api.gouv.fr pour la trouver. Paiement sécurisé par Stripe. <a href="conditions.html">Conditions de vente et mentions légales</a>.<br>Idées : <a href="naissance.html">naissance</a> · <a href="rencontre.html">rencontre</a> · <a href="mariage.html">mariage</a> · <a href="anniversaire.html">anniversaire</a> · <a href="saint-valentin.html">Saint-Valentin</a>.</p>
 </main>
 <script>
 // Calculs du ciel (précision d'affiche : environ 0,5 degré ou mieux, de 1900 à 2050)
@@ -229,6 +230,8 @@ const garder = () => { try { localStorage.setItem("carte", JSON.stringify(Object
 async function empreinte(s) { const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, "0")).join(""); }
 async function revenir() {
   try { const v = JSON.parse(localStorage.getItem("carte")); if (v) for (const i of CHAMPS) if (v[i]) $(i).value = v[i]; } catch {}
+  const titre = new URLSearchParams(location.search).get("titre");
+  if (titre) $("titre").value = titre.slice(0, 42);
   let code = new URLSearchParams(location.search).get("merci");
   try { code = code || localStorage.getItem("merci"); } catch {}
   if (code && EMPREINTE && await empreinte(code) === EMPREINTE) { paye = true; try { localStorage.setItem("merci", code); } catch {} history.replaceState(null, "", location.pathname); }
